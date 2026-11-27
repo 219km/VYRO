@@ -1,1 +1,25 @@
 
+{
+  "id": "./",
+  "name": "VYRO STUDIO",
+  "short_name": "VYRO",
+  "description": "Professional photo and video editing studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17181b",
+  "theme_color": "#17181b",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
