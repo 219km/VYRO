@@ -1,214 +1,231 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* VYRO PROFESSIONAL EDITING WORKSPACE */
 
-body {
-  background: #111214;
-  color: #f1f1f1;
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #191a1d;
+  color: #e4e5e8;
+  overflow-y: auto;
   font-family: Arial, sans-serif;
-  min-height: 100vh;
-  padding-bottom: 90px;
 }
 
-.topbar {
-  height: 70px;
-  padding: 0 22px;
+.editor-topbar {
+  height: 58px;
+  background: #242529;
+  border-bottom: 1px solid #393a3f;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #292a2d;
+  padding: 0 14px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: #eeeeee;
-}
-
-.logo span {
-  color: #92979e;
-}
-
-.profile {
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  border: 1px solid #666b72;
-  background: #292b30;
-  color: white;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-  padding: 30px 22px;
-}
-
-.welcome {
-  padding: 35px 0 45px;
-}
-
-.eyebrow {
-  color: #999fa7;
-  font-size: 10px;
+.editor-topbar strong {
   letter-spacing: 4px;
-  margin-bottom: 18px;
+  font-size: 16px;
 }
 
-.welcome h1 {
-  font-size: clamp(36px, 9vw, 58px);
-  line-height: 1.12;
-  letter-spacing: -2px;
+.editor-topbar strong span {
+  color: #999da5;
 }
 
-.welcome h1 span {
-  color: #92979e;
+.editor-back {
+  background: none;
+  color: #c7c9ce;
+  border: none;
+  font-size: 12px;
 }
 
-.subtitle {
-  color: #858990;
-  font-size: 13px;
-  margin-top: 17px;
-}
-
-.projects,
-.recent {
-  margin-top: 25px;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.section-heading h2 {
-  font-size: 18px;
-}
-
-.section-heading span {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #858990;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-}
-
-.project-card {
-  position: relative;
-  min-height: 160px;
-  text-align: left;
-  padding: 19px;
-  border: 1px solid #34363b;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #25272b, #18191c);
-  color: white;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.project-card:active {
-  transform: scale(0.97);
-}
-
-.project-icon {
-  font-size: 27px;
-  color: #c3c7cd;
-  margin-bottom: 20px;
-}
-
-.project-card h3 {
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.project-card p {
-  color: #858990;
+.editor-project-name {
   font-size: 10px;
+  color: #92969e;
 }
 
-.arrow {
-  position: absolute;
-  right: 16px;
-  top: 17px;
-  color: #aeb3bb;
+.editor-content {
+  padding: 12px;
+  max-width: 1200px;
+  margin: auto;
 }
 
-.recent {
-  margin-top: 45px;
-}
-
-.empty-state {
-  min-height: 180px;
-  border: 1px dashed #383a40;
-  border-radius: 13px;
+.editor-heading {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.editor-heading p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a0a3aa;
+}
+
+.editor-heading h2 {
+  font-size: 13px;
+}
+
+.media-preview {
+  background: #101114;
+  border: 1px solid #3c3e44;
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: 450px;
+  display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
+}
+
+.preview-placeholder {
   text-align: center;
-  gap: 10px;
-  color: #888c93;
-}
-
-.empty-icon {
-  font-size: 32px;
-  color: #b5bac1;
-}
-
-.empty-state h3 {
-  color: #d8d8d8;
-  font-size: 14px;
-}
-
-.empty-state p {
+  color: #777b83;
   font-size: 11px;
 }
 
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 68px;
-  background: #191a1d;
-  border-top: 1px solid #303136;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
+.preview-placeholder span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 10px;
+  color: #aeb1b8;
 }
 
-.bottom-nav a {
+.media-preview img,
+.media-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #08090b;
+}
+
+.import-button {
+  display: block;
+  background: #45474e;
+  border: 1px solid #656871;
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.editor-tools {
+  margin-top: 18px;
+  background: #242529;
+  border: 1px solid #393a40;
+  padding: 13px;
+}
+
+.editor-tools h3,
+.editor-timeline h3 {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b0b3bb;
+  margin-bottom: 12px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.tool-grid button {
+  background: #303137;
+  color: #d9dbe0;
+  border: 1px solid #45474e;
+  border-radius: 3px;
+  padding: 12px 5px;
+  font-size: 10px;
+}
+
+.tool-grid button:active {
+  background: #555963;
+}
+
+.editor-timeline {
+  margin-top: 18px;
+  background: #222328;
+  border: 1px solid #393a40;
+  padding: 13px;
+  min-height: 160px;
+}
+
+.timeline-track {
+  background: #191a1e;
+  border: 1px solid #3d3f46;
+  padding: 9px;
+  margin-bottom: 7px;
+}
+
+.timeline-track span {
+  font-size: 9px;
+  color: #c5c8cf;
+}
+
+.timeline-bar {
+  height: 28px;
+  background: linear-gradient(90deg, #747b89, #454a54);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.editor-timeline > p {
+  font-size: 10px;
+  color: #858992;
+  margin-top: 10px;
+}
+
+.project-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  text-decoration: none;
-  color: #777b82;
-  font-size: 19px;
+  gap: 8px;
 }
 
-.bottom-nav a span {
+.recent-project {
+  background: #242529;
+  border: 1px solid #41434a;
+  color: white;
+  text-align: left;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.recent-type {
+  color: #a4a8b0;
   font-size: 9px;
+  letter-spacing: 2px;
 }
 
-.bottom-nav a.active {
-  color: #e1e3e6;
+.recent-project small {
+  color: #858992;
 }
 
-@media (max-width: 380px) {
-  .project-grid {
-    grid-template-columns: 1fr;
+@media (min-width: 900px) {
+  .editor-content {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: 15px;
+    align-items: start;
+  }
+
+  .editor-heading,
+  .media-preview,
+  .import-button,
+  .editor-timeline {
+    grid-column: 1 / 2;
+  }
+
+  .editor-tools {
+    grid-column: 2 / 3;
+    grid-row: 1 / 4;
   }
 }
-
