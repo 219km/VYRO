@@ -229,3 +229,331 @@
     grid-row: 1 / 4;
   }
 }
+
+/* VYRO PROFESSIONAL STUDIO */
+
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #111214;
+  color: #e5e5e7;
+  overflow: auto;
+  font-family: Arial, sans-serif;
+}
+
+.editor-topbar {
+  height: 55px;
+  background: #1c1d20;
+  border-bottom: 1px solid #35363a;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 15px;
+}
+
+.editor-topbar strong {
+  letter-spacing: 3px;
+  font-size: 17px;
+}
+
+.editor-topbar strong span {
+  color: #92949b;
+}
+
+.editor-topbar button {
+  background: #303136;
+  color: white;
+  border: 1px solid #45464b;
+  padding: 9px 13px;
+  border-radius: 5px;
+}
+
+.editor-project-name {
+  margin-left: auto;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.studio-workspace {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr) 190px;
+  min-height: calc(100vh - 55px);
+}
+
+.studio-sidebar,
+.studio-properties {
+  background: #191a1d;
+  padding: 15px;
+  border-right: 1px solid #35363a;
+}
+
+.studio-properties {
+  border-right: none;
+  border-left: 1px solid #35363a;
+}
+
+.studio-sidebar h3,
+.studio-properties h3 {
+  color: #888a91;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.studio-sidebar button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: #c5c5ca;
+  border: none;
+  padding: 13px 8px;
+  text-align: left;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+
+.studio-sidebar button:hover {
+  background: #303136;
+}
+
+.studio-main {
+  min-width: 0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.studio-preview {
+  background: #191a1d;
+  border: 1px solid #35363a;
+  border-radius: 7px;
+  padding: 12px;
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #9698a0;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.media-preview {
+  width: 100%;
+  min-height: 230px;
+  background: #09090b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.media-preview img,
+.media-preview video {
+  max-width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  text-align: center;
+  color: #777981;
+}
+
+.preview-placeholder span {
+  font-size: 45px;
+}
+
+.preview-placeholder p {
+  font-size: 12px;
+}
+
+.studio-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.studio-controls button,
+.import-button {
+  background: #292a2e;
+  color: #ddd;
+  border: 1px solid #414248;
+  padding: 10px 13px;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.import-button {
+  display: inline-block;
+  background: #bfc0c5;
+  color: #111;
+  font-weight: bold;
+}
+
+.studio-timeline {
+  background: #191a1d;
+  border: 1px solid #35363a;
+  border-radius: 7px;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timeline-header h3 {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.timeline-header span {
+  color: #999;
+  font-size: 11px;
+}
+
+.timeline-ruler {
+  display: flex;
+  justify-content: space-between;
+  color: #85868d;
+  font-size: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #35363a;
+}
+
+.timeline-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 45px;
+  border-bottom: 1px solid #303136;
+}
+
+.timeline-track span {
+  min-width: 85px;
+  font-size: 10px;
+  color: #aaa;
+}
+
+.timeline-bar {
+  height: 25px;
+  flex: 1;
+  background: #555b68;
+  border-radius: 3px;
+}
+
+.overlay-bar {
+  background: #777080;
+}
+
+.audio-bar {
+  background: #626e69;
+}
+
+.studio-properties p {
+  font-size: 12px;
+  margin: 20px 0 10px;
+}
+
+.studio-properties label {
+  display: block;
+  color: #999;
+  font-size: 11px;
+  margin: 12px 0 5px;
+}
+
+.studio-properties input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #292a2e;
+  color: white;
+  border: 1px solid #45464b;
+  border-radius: 4px;
+  padding: 9px;
+}
+
+.studio-properties small {
+  color: #85868d;
+  line-height: 1.5;
+}
+
+/* MOBILE WORKSPACE */
+
+@media (max-width: 700px) {
+  .editor-topbar {
+    gap: 8px;
+    padding: 0 9px;
+  }
+
+  .editor-topbar strong {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .editor-project-name {
+    font-size: 10px;
+  }
+
+  .studio-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .studio-sidebar {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding: 8px;
+    border-right: none;
+    border-bottom: 1px solid #35363a;
+  }
+
+  .studio-sidebar h3 {
+    display: none;
+  }
+
+  .studio-sidebar button {
+    width: auto;
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .studio-main {
+    padding: 10px;
+  }
+
+  .media-preview {
+    min-height: 190px;
+  }
+
+  .studio-properties {
+    border-left: none;
+    border-top: 1px solid #35363a;
+  }
+
+  .studio-controls {
+    gap: 6px;
+  }
+
+  .studio-controls button,
+  .import-button {
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .studio-timeline {
+    overflow-x: auto;
+  }
+
+  .timeline-track {
+    min-width: 300px;
+  }
+}
