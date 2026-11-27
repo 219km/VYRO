@@ -59,14 +59,12 @@ function createProject(type) {
   openProject(project.id);
 }
 
+
 function openProject(id) {
   const project = projects.find(item => item.id === id);
   if (!project) return;
 
-  if (currentMediaUrl) {
-    URL.revokeObjectURL(currentMediaUrl);
-    currentMediaUrl = null;
-  }
+  closeEditor();
 
   const editor = document.createElement("div");
   editor.className = "editor-overlay";
@@ -74,54 +72,105 @@ function openProject(id) {
 
   editor.innerHTML = `
     <div class="editor-topbar">
-      <button class="editor-back" onclick="closeEditor()">← Back</button>
+      <button class="editor-back" onclick="closeEditor()">←</button>
       <strong>VYRO <span>STUDIO</span></strong>
       <span class="editor-project-name">${escapeHTML(project.name)}</span>
+      <button onclick="alert('Project saved!')">SAVE</button>
     </div>
 
-    <div class="editor-content">
-      <div class="editor-heading">
-        <p>WORKSPACE</p>
-        <h2>${escapeHTML(project.name)}</h2>
-      </div>
+    <div class="studio-workspace">
 
-      <div class="media-preview" id="media-preview">
-        <div class="preview-placeholder">
-          <span>◇</span>
-          <p>Import media to begin editing</p>
+      <aside class="studio-sidebar">
+        <h3>PROJECT</h3>
+        <button>▧ Media</button>
+        <button>✧ Effects</button>
+        <button>▤ Layers</button>
+        <button>◈ Text</button>
+        <button>◉ Audio</button>
+      </aside>
+
+      <main class="studio-main">
+
+        <div class="studio-preview">
+          <div class="preview-heading">
+            <span>COMPOSITION VIEW</span>
+            <span>100%</span>
+          </div>
+
+          <div class="media-preview" id="media-preview">
+            <div class="preview-placeholder">
+              <span>◇</span>
+              <p>Import media to begin editing</p>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <label class="import-button">
-        + Import ${project.type === "photo" ? "Photo" : "Video"}
-        <input
-          type="file"
-          id="media-upload"
-          accept="${project.type === "photo" ? "image/*" : "video/*"}"
-          hidden
-        >
-      </label>
+        <div class="studio-controls">
+          <label class="import-button">
+            + IMPORT MEDIA
+            <input
+              type="file"
+              id="media-upload"
+              accept="image/*,video/*"
+              hidden
+            >
+          </label>
 
-      <div class="editor-tools">
-        <h3>TOOLS</h3>
-        <div class="tool-grid">
           <button onclick="applyEffect('none')">Original</button>
           <button onclick="applyEffect('grayscale(1)')">B&W</button>
           <button onclick="applyEffect('contrast(1.3)')">Contrast</button>
           <button onclick="applyEffect('brightness(1.2)')">Bright</button>
           <button onclick="applyEffect('sepia(0.7)')">Vintage</button>
-          <button onclick="applyEffect('blur(2px)')">Blur</button>
         </div>
-      </div>
 
-      <div class="editor-timeline">
-        <h3>${project.type === "video" ? "VIDEO TIMELINE" : "LAYER PANEL"}</h3>
-        <div class="timeline-track">
-          <span>${project.type === "video" ? "VIDEO 01" : "LAYER 01"}</span>
-          <div class="timeline-bar"></div>
-        </div>
-        <p>More editing controls coming soon.</p>
-      </div>
+        <section class="studio-timeline">
+          <div class="timeline-header">
+            <h3>TIMELINE</h3>
+            <span>00:00:00:00</span>
+          </div>
+
+          <div class="timeline-ruler">
+            <span>00:00</span>
+            <span>00:05</span>
+            <span>00:10</span>
+            <span>00:15</span>
+            <span>00:20</span>
+          </div>
+
+          <div class="timeline-track">
+            <span>VIDEO 01</span>
+            <div class="timeline-bar"></div>
+          </div>
+
+          <div class="timeline-track">
+            <span>OVERLAY 01</span>
+            <div class="timeline-bar overlay-bar"></div>
+          </div>
+
+          <div class="timeline-track">
+            <span>AUDIO 01</span>
+            <div class="timeline-bar audio-bar"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <aside class="studio-properties">
+        <h3>PROPERTIES</h3>
+        <p>Transform</p>
+        <label>Position X</label>
+        <input type="number" value="0">
+        <label>Position Y</label>
+        <input type="number" value="0">
+        <label>Scale</label>
+        <input type="number" value="100">
+        <label>Rotation</label>
+        <input type="number" value="0">
+        <hr>
+        <p>Effects</p>
+        <small>Select a layer to edit its properties.</small>
+      </aside>
+
     </div>
   `;
 
@@ -141,35 +190,14 @@ function openProject(id) {
 
     const preview = document.getElementById("media-preview");
 
-    if (project.type === "photo") {
-      preview.innerHTML = `<img id="media-element" src="${currentMediaUrl}" alt="Photo preview">`;
-    } else {
+    if (file.type.startsWith("image/")) {
+      preview.innerHTML = `
+        <img id="media-element" src="${currentMediaUrl}" alt="Photo preview">
+      `;
+    } else if (file.type.startsWith("video/")) {
       preview.innerHTML = `
         <video id="media-element" src="${currentMediaUrl}" controls playsinline></video>
       `;
     }
   });
 }
-
-function applyEffect(effect) {
-  const media = document.getElementById("media-element");
-  if (!media) {
-    alert("Import media first!");
-    return;
-  }
-
-  media.style.filter = effect;
-}
-
-function closeEditor() {
-  const editor = document.getElementById("vyro-editor");
-  if (editor) editor.remove();
-
-  if (currentMediaUrl) {
-    URL.revokeObjectURL(currentMediaUrl);
-    currentMediaUrl = null;
-  }
-}
-
-renderProjects();
-
