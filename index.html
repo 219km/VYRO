@@ -1,1 +1,72 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>VYRO Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">VYRO<span>.</span></div>
+    <button class="profile">V</button>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <p class="eyebrow">CREATIVE STUDIO</p>
+      <h1>Make something<br><span>extraordinary.</span></h1>
+      <p class="subtitle">Your creativity. Your workspace. Your rules.</p>
+    </section>
+
+    <section class="projects">
+      <div class="section-heading">
+        <h2>Start creating</h2>
+        <span>NEW PROJECT</span>
+      </div>
+
+      <div class="project-grid">
+        <button class="project-card" onclick="createProject('video')">
+          <div class="project-icon">▶</div>
+          <h3>Video editing</h3>
+          <p>Create cinematic videos</p>
+          <span class="arrow">↗</span>
+        </button>
+
+        <button class="project-card" onclick="createProject('photo')">
+          <div class="project-icon">▧</div>
+          <h3>Photo editing</h3>
+          <p>Transform your images</p>
+          <span class="arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="recent">
+      <div class="section-heading">
+        <h2>Recent projects</h2>
+        <span>YOUR WORK</span>
+      </div>
+      <div id="project-list" class="empty-state">
+        <div class="empty-icon">◇</div>
+        <h3>No projects yet</h3>
+        <p>Your creative projects will appear here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="active" href="#">⌂<span>Home</span></a>
+    <a href="#project-list">▧<span>Projects</span></a>
+    <a href="#">⚙<span>Settings</span></a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+
